@@ -23,7 +23,7 @@ Desktop.ini
 .DS_Store
 
 # Project specific
-*.csv
+# *.csv - Commented out to allow teams_gold.csv and players_gold.csv for Streamlit Cloud
 *.log
 .env
 

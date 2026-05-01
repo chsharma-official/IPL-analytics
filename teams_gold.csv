@@ -1,0 +1,11 @@
+pos,team,grp,pld,w,l,pts,nrr,win_pct,nrr_tier,form_label,qualification
+1,Punjab Kings,A,8,6,1,13,1.043,75.0,Strong,In Form,Qualifier 1
+2,Royal Challengers Bengaluru,A,9,6,3,12,1.42,66.67,Strong,Average,Eliminated
+3,Sunrisers Hyderabad,B,9,6,3,12,0.832,66.67,Strong,Average,Eliminator
+4,Rajasthan Royals,A,9,6,3,12,0.617,66.67,Strong,Average,Eliminated
+5,Gujarat Titans,B,9,5,4,10,-0.192,55.56,Weak,Average,Eliminated
+6,Chennai Super Kings,A,8,3,5,6,-0.121,37.5,Weak,Struggling,Eliminated
+7,Delhi Capitals,B,8,3,5,6,-1.06,37.5,Poor,Struggling,Eliminated
+8,Kolkata Knight Riders,A,8,2,5,5,-0.751,25.0,Poor,Struggling,Eliminated
+9,Mumbai Indians,B,8,2,6,4,-0.784,25.0,Poor,Struggling,Eliminated
+10,Lucknow Super Giants,B,8,2,6,4,-1.106,25.0,Poor,Struggling,Eliminated

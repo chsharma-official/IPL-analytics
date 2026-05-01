@@ -17,18 +17,25 @@ st.title("IPL 2026 — Data Analytics Dashboard")
 
 @st.cache_data
 def load_data():
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    cursor.execute("SELECT pos, team, grp, pld, w, l, pts, nrr, win_pct, nrr_tier, form_label, qualification FROM gold.team_performance")
-    teams = pd.DataFrame(cursor.fetchall(),
-        columns=['pos','team','grp','pld','w','l','pts','nrr','win_pct','nrr_tier','form_label','qualification'])
-
-    cursor.execute("SELECT player, team, stat_type, stat_value, rank_pos, performance_label FROM gold.player_leaderboard")
-    players = pd.DataFrame(cursor.fetchall(),
-        columns=['player','team','stat_type','stat_value','rank_pos','performance_label'])
-
-    conn.close()
+    # Try MySQL first, fall back to CSV for Streamlit Cloud deployment
+    try:
+        conn = get_connection()
+        if conn:
+            cursor = conn.cursor()
+            cursor.execute("SELECT pos, team, grp, pld, w, l, pts, nrr, win_pct, nrr_tier, form_label, qualification FROM gold.team_performance")
+            teams = pd.DataFrame(cursor.fetchall(),
+                columns=['pos','team','grp','pld','w','l','pts','nrr','win_pct','nrr_tier','form_label','qualification'])
+            cursor.execute("SELECT player, team, stat_type, stat_value, rank_pos, performance_label FROM gold.player_leaderboard")
+            players = pd.DataFrame(cursor.fetchall(),
+                columns=['player','team','stat_type','stat_value','rank_pos','performance_label'])
+            conn.close()
+            return teams, players
+    except:
+        pass
+    
+    # Fallback to CSV files (for Streamlit Cloud)
+    teams = pd.read_csv("teams_gold.csv")
+    players = pd.read_csv("players_gold.csv")
     return teams, players
 
 teams, players = load_data()
